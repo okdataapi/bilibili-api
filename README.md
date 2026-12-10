@@ -2,7 +2,7 @@
 
 **B站数据 API · 哔哩哔哩视频搜索 · B站评论采集 · UP 主数据 · B站热门榜 · B站字幕。**
 
-这个仓库是 [okdata](https://okdata.online/zh/?src=gh-bilibili-api) 的B站接口示例：9 个接口在线可用，一个 API Key 调用，按次计费（$0.002 起），不用订阅。不用登录平台账号，不用 Cookie，不开浏览器，所以也不存在账号被风控的问题。
+这个仓库是 [okdata](https://okdata.online/zh/?src=gh-bilibili-api) 的B站接口示例：20 个接口在线可用，一个 API Key 调用，按次计费（$0.002 起），不用订阅。不用登录平台账号，不用 Cookie，不开浏览器，所以也不存在账号被风控的问题。
 
 [免费注册拿 Key（新 key 自带 $0.20 试用额度）](https://okdata.online/zh/signup/?src=gh-bilibili-api) · [全部接口文档](https://okdata.online/zh/apis/?src=gh-bilibili-api) · [接入 AI（MCP）](https://okdata.online/zh/mcp/?src=gh-bilibili-api)
 
@@ -18,7 +18,18 @@
 | [B站用户投稿](https://okdata.online/zh/apis/bilibili/users/videos/list/?src=gh-bilibili-api) | 账号投稿的视频，从新到旧，每页 30 条：标题、简介、播放、评论、弹幕、时长和发布时间。 | $0.002 / 次 | `GET /v1/bilibili/users/videos/list` |
 | [B站评论回复](https://okdata.online/zh/apis/bilibili/comments/replies/list/?src=gh-bilibili-api) | 按评论 ID 和所在视频的 BV 号取回复：内容、回复者、点赞、回复的是哪一条（parent_id）、发布时间和 IP 属地。 | $0.002 / 次 | `GET /v1/bilibili/comments/replies/list` |
 | [B站综合热门](https://okdata.online/zh/apis/bilibili/videos/trending/?src=gh-bilibili-api) | B站综合热门视频，每页 20 条：标题、简介、UP 主、播放、点赞、投币、收藏、弹幕、时长、分区、IP 属地和推荐理由。 | $0.002 / 次 | `GET /v1/bilibili/videos/trending` |
-| [B站用户投稿（备用版）](https://okdata.online/zh/apis/bilibili/backup/users/videos/list/?src=gh-bilibili-api) | B站用户投稿（bilibili.users.videos.list）的备用版，原接口取不到时改调：账号投稿的视频，从新到旧，每页 20 条（这条数据通道每页就是 20 条），价格略高。标题、封面、播放、弹幕、时长和发布时间；没有简介、点赞和评论数。用户不存在时和没有投稿一样，返回空结果，不报 404。 | $0.0025 / 次 | `GET /v1/bilibili/backup/users/videos/list` |
+| [B 站花火 UP 主搜索（花火商单平台）](https://okdata.online/zh/apis/bilibili/huahuo/creators/search/?src=gh-bilibili-api) | 在 B 站官方商单平台花火上按内容关键词，或按昵称、UID 搜 UP 主，每页 20 位：昵称、头像、地区、性别、粉丝数和近期涨粉、平均播放、互动率、内容标签，以及植入视频和定制视频报价（元）。 | $0.024 / 次 | `GET /v1/bilibili/huahuo/creators/search` |
+| [B 站花火 UP 主商业资料（花火商单平台）](https://okdata.online/zh/apis/bilibili/huahuo/creators/get/?src=gh-bilibili-api) | 按 UID 取 UP 主在花火上的商业资料：昵称、地区、性别、粉丝数、主分区和内容标签、签约机构，近期视频的平均播放、点赞、评论、收藏、弹幕和互动率，完整报价（元），以及粉丝的性别、年龄、设备分布。 | $0.012 / 次 | `GET /v1/bilibili/huahuo/creators/get` |
+| [B 站花火 UP 主粉丝趋势（花火商单平台）](https://okdata.online/zh/apis/bilibili/huahuo/creators/followers/history/?src=gh-bilibili-api) | 按 UID 取 UP 主近一年每天的粉丝数，以及近 30 天的净增和增长率；ext 里另有近 7、90、180、365 天的增量。 | $0.012 / 次 | `GET /v1/bilibili/huahuo/creators/followers/history` |
+| [B 站花火相似 UP 主（花火商单平台）](https://okdata.online/zh/apis/bilibili/huahuo/creators/similar/?src=gh-bilibili-api) | 按 UID 取花火认为内容最接近的 UP 主：昵称、头像、性别、粉丝数、内容标签和报价（元）。只有一页。 | $0.012 / 次 | `GET /v1/bilibili/huahuo/creators/similar` |
+| [B 站花火 UP 主榜单（花火商单平台）](https://okdata.online/zh/apis/bilibili/huahuo/creators/rankings/?src=gh-bilibili-api) | 花火 UP 主榜单，每页 50 位：头部必选、超值优选（播放和互动中位数相对报价高）或成长黑马（涨粉快），每位带排名、粉丝数和近期涨粉、播放中位数和均值、互动率、标签和报价（元）。 | $0.012 / 次 | `GET /v1/bilibili/huahuo/creators/rankings` |
+| [B站直播间信息](https://okdata.online/zh/apis/bilibili/live/rooms/get/?src=gh-bilibili-api) | 按房间号或 live.bilibili.com 链接取 B 站直播间：是否在播、标题、主播的用户 ID 和粉丝数、开播时间、人气值、分区、标签和封面。下播后轮播录像的直播间算作 offline。 | $0.002 / 次 | `GET /v1/bilibili/live/rooms/get` |
+| [B站用户开播状态](https://okdata.online/zh/apis/bilibili/live/users/get/?src=gh-bilibili-api) | 按用户 ID 查 B 站账号此刻是否在直播：直播间号和链接、直播间标题、封面和人气值，以及主播和粉丝数。开播时间、分区和标签见 bilibili.live.rooms.get。 | $0.002 / 次 | `GET /v1/bilibili/live/users/get` |
+| [B站弹幕](https://okdata.online/zh/apis/bilibili/videos/danmaku/list/?src=gh-bilibili-api) | 按 BV 号取 B站视频的弹幕，每页是视频里 6 分钟的一段，按播放时间排序：弹幕内容、出现在第几秒和发送时间。不含发送者。 | $0.058 / 次 | `GET /v1/bilibili/videos/danmaku/list` |
+| [B站视频字幕](https://okdata.online/zh/apis/bilibili/videos/transcript/get/?src=gh-bilibili-api) | 按 BV 号取 B站视频里说的话：全文和带时间的分段，来自视频字幕（UP 主上传的或 B站 AI 生成的）。视频没有字幕时按找不到处理，和其他查询一样计费。 | $0.004 / 次 | `GET /v1/bilibili/videos/transcript/get` |
+| [B站视频语音转文字](https://okdata.online/zh/apis/bilibili/videos/asr/get/?src=gh-bilibili-api) | 按 BV 号或分享链接（b23.tv）取 B站视频，用于没有字幕的视频（有字幕的用 bilibili.videos.transcript.get，更便宜）里说的话：全文和带时间的分段，由语音识别从视频声音转写。支持 30 分钟以内的视频，更长的会被拒绝。同一个视频再次查询直接返回已转好的文字。 | $0.046 / 次 | `GET /v1/bilibili/videos/asr/get` |
+| [B站用户搜索](https://okdata.online/zh/apis/bilibili/users/search/?src=gh-bilibili-api) | 按关键词搜 B站账号（UP主），每页约 20 个：用户 ID（mid）、昵称、头像和粉丝数。其余信息在账号信息接口里。 | $0.002 / 次 | `GET /v1/bilibili/users/search` |
+| [B站视频音频流地址](https://okdata.online/zh/apis/bilibili/videos/media/get/?src=gh-bilibili-api) | 按 BV 号或分享链接取 B站视频的下载地址：DASH 分轨，视频（未登录可看的各个清晰度，含码率）和音频分开给，下载后需要合并，另有封面和时长。B站的服务器要求带 https://www.bilibili.com/ 作为 Referer，否则拒绝（见 referer 字段）。多 P 视频取第一 P。链接会过期，多数几小时内失效，请拿到后尽快下载。 | $0.004 / 次 | `GET /v1/bilibili/videos/media/get` |
 
 ## 快速开始
 
@@ -95,7 +106,7 @@ Cursor、Cherry Studio、WorkBuddy 等支持远程 MCP 的客户端：
 
 ## English
 
-Examples for the okdata Bilibili API: 9 live endpoints behind one API key, pay per call from $0.002, no platform login or cookies. Sign up at https://okdata.online/signup/?src=gh-bilibili-api, docs at https://okdata.online/apis/?src=gh-bilibili-api, MCP at https://okdata.online/mcp/?src=gh-bilibili-api.
+Examples for the okdata Bilibili API: 20 live endpoints behind one API key, pay per call from $0.002, no platform login or cookies. Sign up at https://okdata.online/signup/?src=gh-bilibili-api, docs at https://okdata.online/apis/?src=gh-bilibili-api, MCP at https://okdata.online/mcp/?src=gh-bilibili-api.
 
 ## License
 
