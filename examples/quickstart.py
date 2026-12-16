@@ -9,8 +9,8 @@ import os
 import urllib.parse
 import urllib.request
 
-URL = "https://api.okdata.online/v1/bilibili/videos/search"
-PARAMS = {"query": "Claude Code 教程"}
+URL = "https://api.okdata.online/v1/bilibili/search/videos"
+PARAMS = {"query": "Claude Code 教程", "since": "2026-11-01"}
 
 
 def call(params):
