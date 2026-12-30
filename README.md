@@ -2,9 +2,9 @@
 
 **B站数据 API · 哔哩哔哩视频搜索 · B站评论采集 · UP 主数据 · B站热门榜 · B站字幕。**
 
-这个仓库是 [okdata](https://okdata.online/zh/?src=gh-bilibili-api) 的B站接口示例：49 个接口在线可用，一个 API Key 调用，按次计费（$0.0025 起），不用订阅。不用登录平台账号，不用 Cookie，不开浏览器，所以也不存在账号被风控的问题。
+这个仓库是 [okdata](https://okdata.online/zh/?src=gh-bilibili-api) 的B站接口示例：65 个接口在线可用，一个 API Key 调用，按次计费（$0.0025 起），不用订阅。不用登录平台账号，不用 Cookie，不开浏览器，所以也不存在账号被风控的问题。
 
-[免费注册拿 Key（新 key 自带 $0.20 试用额度）](https://okdata.online/zh/signup/?src=gh-bilibili-api) · [全部接口文档](https://okdata.online/zh/apis/?src=gh-bilibili-api) · [接入 AI（MCP）](https://okdata.online/zh/mcp/?src=gh-bilibili-api)
+[免费注册拿 Key（新注册的账户一般自带 $0.20 试用额度）](https://okdata.online/zh/signup/?src=gh-bilibili-api) · [全部接口文档](https://okdata.online/zh/apis/?src=gh-bilibili-api) · [接入 AI（MCP）](https://okdata.online/zh/mcp/?src=gh-bilibili-api)
 
 ## 接口清单
 
@@ -59,6 +59,22 @@
 | [B 站花火 UP 主近期稿件（花火商单平台）](https://okdata.online/zh/apis/bilibili/huahuo/creators/videos/list/?src=gh-bilibili-api) | 按 UID 取 UP 主在花火里给广告主看的最近 10 条稿件：BV 号、标题、封面、发布时间、播放数，以及所选指标（点赞、评论或弹幕，默认播放）的数值（ext.value），并带花火对每条稿件的标记：是否花火商单（ext.sponsored）、热门、爆款、当前高互动。一段时间内的稿件数据见 bilibili.get.huahuo_creator_metrics；UP 主的全部稿件见 bilibili.list.user_videos。 | $0.016 / 次 | `GET /v1/bilibili/list/huahuo_creator_videos` |
 | [B 站花火 UP 主稿件表现（花火商单平台）](https://okdata.online/zh/apis/bilibili/huahuo/creators/metrics/get/?src=gh-bilibili-api) | 按 UID 取 UP 主近 180、90 或 30 天的稿件表现，即花火给广告主看的数据：发布稿件数、完成的花火商单数、热门稿件数、上每周必看和排行榜的次数、各内容分区和各时长段的稿件占比，以及各终端（App、PC、电视、其他）的播放占比；ext.above_peers 是每项数据超过多少同类 UP 主（0 到 1）。热门率和爆款率见 bilibili.get.huahuo_creator_highlights。 | $0.016 / 次 | `GET /v1/bilibili/get/huahuo_creator_metrics` |
 | [B 站花火 UP 主稿件高光（花火商单平台）](https://okdata.online/zh/apis/bilibili/huahuo/creators/highlights/get/?src=gh-bilibili-api) | 按 UID 取 UP 主近 180、90 或 30 天稿件“出圈”的情况，即花火给广告主看的数据：发布稿件数、热门稿件数和热门率、爆款数和爆款率、高互动稿件占比；ext.above_median 标出哪几项高于同类 UP 主的中位数。内容分区、时长和各终端播放占比见 bilibili.get.huahuo_creator_metrics。 | $0.016 / 次 | `GET /v1/bilibili/get/huahuo_creator_highlights` |
+| [B 站番剧点评](https://okdata.online/zh/apis/bilibili/bangumi/reviews/list/?src=gh-bilibili-api) | 按 media ID（md 开头）取 B 站番剧、电影或剧集页面上展示的点评：一次最多 3 条短评和 3 条长评，不是全部点评。每条带内容、星级（rating，1 到 5；ext.score 是 B 站的 10 分制分数）、时间、点评人昵称和点赞数；ext 里有短评或长评、长评标题、看到第几话、回复数、所属季（ss…），以及这部作品短评和长评的总数。 | $0.005 / 次 | `GET /v1/bilibili/list/bangumi_reviews` |
+| [B 站番剧更新时间表](https://okdata.online/zh/apis/bilibili/bangumi/schedule/list/?src=gh-bilibili-api) | B 站番剧更新时间表，一次最多 50 条：从 6 天前到 6 天后的 13 天，或只看今天（北京时间）。每条是一部番剧（季 ID ss…、链接、标题、封面），ext 里是这次更新的分集：分集 ID（ep…）、第几话、更新时间和日期、星期几，以及是否今天更新、是否已放出、是否推迟。 | $0.095 / 次 | `GET /v1/bilibili/list/bangumi_schedule` |
+| [B 站漫画榜](https://okdata.online/zh/apis/bilibili/manga/trending/?src=gh-bilibili-api) | B 站漫画的一个榜单，一次最多 50 部：新作（默认）、国漫、日漫、免费、飙升、畅销或完结。每部带排名、ID（mc…）、标题、链接、封面、简介和风格（genres）；ext 里有作者（按页面所列，含出版方）、标签、上期排名、追漫人数、话数、最新一话，以及是否完结、是否等就免费。 | $0.095 / 次 | `GET /v1/bilibili/trending/manga` |
+| [B 站话题动态](https://okdata.online/zh/apis/bilibili/topics/posts/list/?src=gh-bilibili-api) | B 站某个话题下的动态，按最新排或只看 B 站选出的热门，每页约 20 条：视频、图文、文字和转发动态，每条带文字、图片或视频（BV 号、标题、时长）、时间、发布者、点赞、评论和转发数。小话题的热门可能为空；某页不满 20 条不代表到底。 | $0.06 / 次 | `GET /v1/bilibili/list/topic_posts` |
+| [B站排行榜](https://okdata.online/zh/apis/bilibili/videos/ranking/list/?src=gh-bilibili-api) | B站排行榜：全站或某个分区的前 100 个视频，可看全部稿件、原创或新人榜，按 B站的顺序：标题、简介、UP 主、时长、播放、评论、弹幕和收藏数，以及点赞、投币和分享；ext 里有排名、aid 和 cid，以及 UP 主的 IP 属地。B站按视频近期的数据综合排出，一天内会更新。 | $0.016 / 次 | `GET /v1/bilibili/list/video_ranking` |
+| [B站分区视频](https://okdata.online/zh/apis/bilibili/categories/videos/list/?src=gh-bilibili-api) | B站某个子分区在一段日期内发布的视频，每页 50 个：不填 since 或 until 时为最近 7 天，可按播放最多（默认）、最新、收藏、弹幕或评论最多排。每个带标题、简介、UP 主、时长、播放、评论、弹幕和收藏数；ext 里有在列表中的名次和该分区的视频总数。不含点赞数。某页不满 50 个不代表到底。 | $0.028 / 次 | `GET /v1/bilibili/list/category_videos` |
+| [B站正在直播的直播间](https://okdata.online/zh/apis/bilibili/live/rooms/list/?src=gh-bilibili-api) | B站正在直播的直播间，每页 30 个，默认人气最高的在前，也可按最近开播排，可看全站、某个大区或某个子分区：房间号、链接、标题、封面、主播昵称、ID 和头像、分区、在本页的名次（rank）和 B站的人气值（metrics.heat，不是在线人数）；ext 里有大区和分区编号、直播画面截图。某页不满 30 个不代表到底。 | $0.028 / 次 | `GET /v1/bilibili/list/live_rooms` |
+| [B站话题搜索](https://okdata.online/zh/apis/bilibili/topics/search/?src=gh-bilibili-api) | 按关键词搜 B站话题，最多 20 个：话题 ID、名称、简介、链接和浏览量，ext 里有讨论数。B站的匹配比较宽，请核对名称。单个话题见 bilibili.get.topic，话题下的动态见 bilibili.list.topic_posts。 | $0.06 / 次 | `GET /v1/bilibili/search/topics` |
+| [B站话题详情](https://okdata.online/zh/apis/bilibili/topics/get/?src=gh-bilibili-api) | 按话题 ID 或链接取一个 B站话题：名称、简介、浏览量和动态数；ext 里有讨论数、点赞、收藏、分享、创建时间和封面。 | $0.0025 / 次 | `GET /v1/bilibili/get/topic` |
+| [B站搜索联想词](https://okdata.online/zh/apis/bilibili/keywords/related/?src=gh-bilibili-api) | B站搜索框对已输入内容给出的联想词，最多 10 个，按 B站的顺序。 | $0.0025 / 次 | `GET /v1/bilibili/related/keywords` |
+| [B站会员购演出和展览](https://okdata.online/zh/apis/bilibili/events/list/?src=gh-bilibili-api) | B站会员购上的前 16 场活动，按会员购的顺序，可看全国或某个城市、省份：演出、漫展和展览，或主题店等本地活动。每场带 ID、链接、名称、场馆和城市、开始时间、封面和想看人数（interested）；ext 里有类别、区县、页面显示的日期、售票状态和起止时间，以及最低和最高票价（元）。票档和详细地址见 bilibili.get.event。 | $0.028 / 次 | `GET /v1/bilibili/list/events` |
+| [B站会员购活动场次和票档](https://okdata.online/zh/apis/bilibili/events/get/?src=gh-bilibili-api) | 按活动 ID 或链接取会员购上的一场活动：名称、场馆、地址和城市、开始和结束时间、封面和想看人数；ext 里有每个场次的全部票档，带票价（元）、售票状态和起止时间，以及最低和最高票价、售票时间段。没有列出票档的活动（如已取消的），ext 里没有票档。 | $0.0025 / 次 | `GET /v1/bilibili/get/event` |
+| [B 站番剧分集列表](https://okdata.online/zh/apis/bilibili/bangumi/episodes/list/?src=gh-bilibili-api) | 按季 ID（ss…）或链接取 B 站一部番剧、电影或剧集这一季的全部分集，再长的剧也一次返回：每集的分集 ID（ep…，可用于 bilibili.list.episode_comments）、链接、标题（如 第1话 各自的誓言）、封面和上线时间；ext 里有在列表中的序号、集数和分集标题、BV 号、aid 和 cid、b23.tv 短链、时长、角标（如 会员）和是否会员专享，所属季的 ID、media ID 和标题，以及 B 站写法的全季播放量（如 已观看1.7亿次，每集都一样）。scope 为 all 时还带预告片和花絮，各自带所属栏目（ext.section，如 PV）。不存在的季返回空。 | $0.028 / 次 | `GET /v1/bilibili/list/bangumi_episodes` |
+| [B 站番剧影视片库](https://okdata.online/zh/apis/bilibili/bangumi/library/list/?src=gh-bilibili-api) | 浏览 B 站片库：番剧（默认）、国创、电影、电视剧、纪录片或综艺，每页 20 部，可一页页翻；可按追番最多（默认）、播放最多、评分最高、最新上线（按上线日期）或最近更新排，也可反过来排（追番最少、播放最少、最早上线、最久未更新；评分最高没有反向）。每部带季 ID（ss…）、链接、标题、类型、封面，有评分时带 10 分制评分；ext 里有 media ID（可用于 bilibili.list.all_bangumi_reviews）、标题下的一句话、所选排序对应的 B 站数字（sort_label，如 554.2万追番、2.2亿次播放）、最新一集或上映信息（如 全11话、2022年6月30日上映）、是否完结、角标（如 大会员、独家）、是否会员专享、第一集的分集 ID（ep…）和片库里的总部数。某页不满 20 部不代表到底。 | $0.045 / 次 | `GET /v1/bilibili/list/bangumi_library` |
+| [B 站番剧影视热门榜](https://okdata.online/zh/apis/bilibili/bangumi/ranking/list/?src=gh-bilibili-api) | B 站热门榜之一，一次返回整个榜单：番剧（默认，约 100 部）、国创、电影、纪录片或电视剧（各 45 到 50 部），按最近 3 天（默认）或 7 天统计。每部带名次、季 ID（ss…，可用于 bilibili.get.bangumi 和 bilibili.list.bangumi_episodes）、链接、标题、封面和 10 分制评分（评分人数不够时没有）；ext 里有播放量、追番数、整个系列的追番数、弹幕数、最新一集（如 更新至第1284话）、角标、是否会员专享和横版封面。 | $0.095 / 次 | `GET /v1/bilibili/list/bangumi_ranking` |
+| [B 站番剧全部点评](https://okdata.online/zh/apis/bilibili/bangumi/reviews/all/list/?src=gh-bilibili-api) | 按 media ID（md…）取 B 站某部番剧、电影或剧集的全部短评或长评，每页 20 条，可一直翻到最后一条，按最热（默认）或最新排。每条带内容、星级（rating，1 到 5；ext.score 是 B 站的 10 分制分数）、时间和点赞数；ext 里有短评或长评、长评标题、看到第几话（如 看到第12话）和回复数。不含点评人。bilibili.list.bangumi_reviews 只给作品页上展示的 3 条短评和 3 条长评（带总数），这个接口给全部。没人点评的作品返回空。某页不满 20 条不代表到底。 | $0.022 / 次 | `GET /v1/bilibili/list/all_bangumi_reviews` |
 
 ## 快速开始
 
@@ -126,7 +142,7 @@ Cursor、Cherry Studio、WorkBuddy 等支持远程 MCP 的客户端：
 
 **要登录平台账号吗？** 不用。数据是公开内容，okdata 在服务端获取，你的账号完全不参与。
 
-**怎么收费？** 每个接口单独定价，表里写的就是一次调用的价格；按条计费的接口按实际返回条数算。新 key 自带 $0.20 试用额度，没有订阅。价格页：https://okdata.online/zh/pricing/?src=gh-bilibili-api ，计费说明：https://okdata.online/zh/docs/billing/?src=gh-bilibili-api
+**怎么收费？** 每个接口单独定价，表里写的就是一次调用的价格；按条计费的接口按实际返回条数算。新注册的账户一般自带 $0.20 试用额度，没有订阅。价格页：https://okdata.online/zh/pricing/?src=gh-bilibili-api ，计费说明：https://okdata.online/zh/docs/billing/?src=gh-bilibili-api
 
 **和官方开放平台有什么区别？** 官方开放平台只能读授权给你的账号自己的数据，而且要企业资质和审核；这里是平台上任何人都能看到的公开数据，比如搜索结果、别人的笔记或视频、评论、热榜。
 
@@ -136,7 +152,7 @@ Cursor、Cherry Studio、WorkBuddy 等支持远程 MCP 的客户端：
 
 ## English
 
-Examples for the okdata Bilibili API: 49 live endpoints behind one API key, pay per call from $0.0025, no platform login or cookies. Sign up at https://okdata.online/signup/?src=gh-bilibili-api, docs at https://okdata.online/apis/?src=gh-bilibili-api, MCP at https://okdata.online/mcp/?src=gh-bilibili-api.
+Examples for the okdata Bilibili API: 65 live endpoints behind one API key, pay per call from $0.0025, no platform login or cookies. Sign up at https://okdata.online/signup/?src=gh-bilibili-api, docs at https://okdata.online/apis/?src=gh-bilibili-api, MCP at https://okdata.online/mcp/?src=gh-bilibili-api.
 
 ## License
 
